@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" width="1000" height="680" style="background:#09090B; font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+  <defs>
+    <linearGradient id="primaryGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="successGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4EC9B0"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="surfaceGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#18181B"/>
+      <stop offset="100%" stop-color="#111111"/>
+    </linearGradient>
+
+    <!-- Markers for arrows -->
+    <marker id="arrowIndigo" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#818CF8"/>
+    </marker>
+    <marker id="arrowCyan" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrowMint" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#4EC9B0"/>
+    </marker>
+  </defs>
+
+  <!-- Title & Subtitle Header -->
+  <text x="40" y="45" fill="#FFFFFF" font-size="20" font-weight="700" letter-spacing="-0.5">Wordivate Client: Vocabulary Library &amp; Cache-Aside Sync</text>
+  <text x="40" y="70" fill="#A1A1AA" font-size="13">Offline-first local SQLite caching (<50ms latency) with background Go backend synchronization</text>
+
+  <!-- Lane 1: Presentation Layer -->
+  <rect x="40" y="100" width="190" height="48" rx="10" fill="url(#primaryGrad)"/>
+  <text x="135" y="129" fill="#FFFFFF" font-size="13" font-weight="600" text-anchor="middle">LibraryScreen (UI)</text>
+
+  <!-- Lane 2: Application Layer (StateNotifier) -->
+  <rect x="290" y="100" width="190" height="48" rx="10" fill="url(#surfaceGrad)" stroke="#6366F1" stroke-width="1.5"/>
+  <text x="385" y="129" fill="#FFFFFF" font-size="13" font-weight="600" text-anchor="middle">LibraryNotifier</text>
+
+  <!-- Lane 3: Local SQLite Cache -->
+  <rect x="540" y="100" width="190" height="48" rx="10" fill="url(#surfaceGrad)" stroke="#4EC9B0" stroke-width="1.5"/>
+  <text x="635" y="129" fill="#4EC9B0" font-size="13" font-weight="600" text-anchor="middle">VocabEntryDao (SQLite)</text>
+
+  <!-- Lane 4: Remote Go Server -->
+  <rect x="780" y="100" width="180" height="48" rx="10" fill="url(#surfaceGrad)" stroke="#818CF8" stroke-width="1.5"/>
+  <text x="870" y="129" fill="#818CF8" font-size="13" font-weight="600" text-anchor="middle">Go Backend (/v1/words)</text>
+
+  <!-- Lifelines -->
+  <line x1="135" y1="148" x2="135" y2="420" stroke="#27272A" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="385" y1="148" x2="385" y2="420" stroke="#27272A" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="635" y1="148" x2="635" y2="420" stroke="#27272A" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="870" y1="148" x2="870" y2="420" stroke="#27272A" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+  <!-- Step 1: User navigates / filters -->
+  <line x1="135" y1="180" x2="377" y2="180" stroke="#818CF8" stroke-width="1.5" marker-end="url(#arrowIndigo)"/>
+  <text x="256" y="172" fill="#FFFFFF" font-size="11" font-weight="500" text-anchor="middle">1. loadLibrary() / setSearchQuery()</text>
+
+  <!-- Step 2: Immediate local SQLite query -->
+  <line x1="385" y1="215" x2="627" y2="215" stroke="#4EC9B0" stroke-width="1.5" marker-end="url(#arrowMint)"/>
+  <text x="510" y="207" fill="#4EC9B0" font-size="11" font-weight="500" text-anchor="middle">2. queryEntries() (&lt;50ms B-Tree)</text>
+
+  <!-- Step 3: Fast SQLite Cache Return -->
+  <line x1="635" y1="245" x2="393" y2="245" stroke="#4EC9B0" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#arrowMint)"/>
+  <text x="510" y="238" fill="#A1A1AA" font-size="11" text-anchor="middle">3. Cached VocabEntry list</text>
+
+  <!-- Step 4: Immediate UI Render -->
+  <line x1="385" y1="275" x2="143" y2="275" stroke="#22D3EE" stroke-width="1.5" marker-end="url(#arrowCyan)"/>
+  <text x="256" y="267" fill="#22D3EE" font-size="11" font-weight="600" text-anchor="middle">4. State: LibraryLoaded (isSyncing: true)</text>
+
+  <!-- Step 5: Background Remote Network Fetch -->
+  <line x1="385" y1="315" x2="862" y2="315" stroke="#818CF8" stroke-width="1.5" marker-end="url(#arrowIndigo)"/>
+  <text x="625" y="307" fill="#818CF8" font-size="11" font-weight="500" text-anchor="middle">5. GET /v1/words (Async Background)</text>
+
+  <!-- Step 6: Backend response -->
+  <line x1="870" y1="345" x2="393" y2="345" stroke="#818CF8" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#arrowIndigo)"/>
+  <text x="625" y="338" fill="#A1A1AA" font-size="11" text-anchor="middle">6. JSON response (200 OK)</text>
+
+  <!-- Step 7: Batch Upsert into SQLite -->
+  <line x1="385" y1="375" x2="627" y2="375" stroke="#4EC9B0" stroke-width="1.5" marker-end="url(#arrowMint)"/>
+  <text x="510" y="367" fill="#4EC9B0" font-size="11" font-weight="500" text-anchor="middle">7. upsertEntries() [Batch Replace]</text>
+
+  <!-- Step 8: Final Reactive UI Update -->
+  <line x1="385" y1="405" x2="143" y2="405" stroke="#22D3EE" stroke-width="1.5" marker-end="url(#arrowCyan)"/>
+  <text x="256" y="398" fill="#22D3EE" font-size="11" font-weight="600" text-anchor="middle">8. State: LibraryLoaded (isSyncing: false)</text>
+
+  <!-- Divider Line -->
+  <line x1="40" y1="440" x2="960" y2="440" stroke="#27272A" stroke-width="1"/>
+
+  <!-- CARDINAL RULE #1 DOMAIN SECTION -->
+  <text x="40" y="475" fill="#FFFFFF" font-size="15" font-weight="700">Cardinal Rule #1: The Side-by-Side, Non-Merged Definition Architecture</text>
+  <text x="40" y="496" fill="#A1A1AA" font-size="12">Official definitions and personal reflections represent distinct cognitive structures and are NEVER merged or conflated.</text>
+
+  <!-- Card 1: Official Definition (Left) -->
+  <rect x="40" y="520" width="440" height="130" rx="12" fill="#111111" stroke="#27272A" stroke-width="1.5"/>
+  <circle cx="65" cy="546" r="10" fill="#6366F1" fill-opacity="0.2"/>
+  <text x="65" y="550" fill="#818CF8" font-size="12" text-anchor="middle">📖</text>
+  <text x="85" y="550" fill="#818CF8" font-size="13" font-weight="700">Official Dictionary Definition</text>
+  <rect x="360" y="538" width="105" height="20" rx="4" fill="#18181B"/>
+  <text x="412" y="552" fill="#71717A" font-size="10" font-weight="600" text-anchor="middle">Immutable Snapshot</text>
+  <text x="60" y="585" fill="#E4E4E7" font-size="12" font-style="italic">"Lasting for a very short time; transitory, fleeting."</text>
+  <text x="60" y="620" fill="#71717A" font-size="11">Provenance: Oxford / Lexical API · SHA-256 Verified</text>
+
+  <!-- Non-merged separator pill -->
+  <rect x="488" y="570" width="24" height="24" rx="12" fill="#27272A"/>
+  <text x="500" y="586" fill="#A1A1AA" font-size="12" font-weight="700" text-anchor="middle">≠</text>
+
+  <!-- Card 2: Personal Understanding (Right) -->
+  <rect x="520" y="520" width="440" height="130" rx="12" fill="#141416" stroke="#22D3EE" stroke-width="1" stroke-opacity="0.4"/>
+  <circle cx="545" cy="546" r="10" fill="#22D3EE" fill-opacity="0.2"/>
+  <text x="545" y="550" fill="#22D3EE" font-size="12" text-anchor="middle">🧠</text>
+  <text x="565" y="550" fill="#22D3EE" font-size="13" font-weight="700">My Personal Understanding</text>
+  <rect x="830" y="538" width="115" height="20" rx="4" fill="#22D3EE" fill-opacity="0.12"/>
+  <text x="887" y="552" fill="#22D3EE" font-size="10" font-weight="600" text-anchor="middle">Audited &amp; Mutable</text>
+  <text x="540" y="585" fill="#FFFFFF" font-size="12">"Like morning fog over the harbor that vanishes the moment the sun breaks."</text>
+  <text x="540" y="620" fill="#4EC9B0" font-size="11">Origin: Socratic Reflection Turn #3 · Understanding: OK (Verified)</text>
+</svg>

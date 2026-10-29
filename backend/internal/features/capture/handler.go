@@ -44,7 +44,8 @@ func (h *Handler) Lookup(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		middleware.ErrorJSON(w, http.StatusInternalServerError, "failed to lookup word definition")
-		return
+		return 
+		
 	}
 
 	middleware.JSON(w, http.StatusOK, res)

@@ -63,21 +63,30 @@ Before taking modifying actions, applying file edits, running generative migrati
   - **(a)** Finish the current task, or
   - **(b)** Abandon it explicitly (mark it `ABANDONED` with its current state), then proceed.
 
-### 3.1 Mandatory Post-Implementation Documentation Gate
-A backend implementation task (whether BUG FIX, PATCH, or ADD-ON) is **NOT complete** until corresponding subject-matter documentation is created or updated in `backend/docs/<subject-matter>/`:
+### 3.1 Mandatory Post-Implementation Documentation Gate (Full-Stack)
+An implementation task (whether backend or client frontend) is **NOT complete** until corresponding subject-matter documentation is created or updated in its respective living docs root:
 
-- **Directory Hierarchy:** Subject-matter documentation must be nested inside dedicated subject directories to ensure clean navigation:
-  - `backend/docs/database/` — Schema design, SQLC queries, indexing, migrations, and concurrency.
-  - `backend/docs/auth/` — Identity, password hashing, JWT claims, middleware, and multi-tenancy.
-  - `backend/docs/lexical/` — Dictionary APIs, normalization, hashing, and immutable snapshots.
-  - `backend/docs/socratic/` — Session lifecycle, prompt versioning, SSE streaming, and tutor policies.
-  - `backend/docs/commit_library/` — Atomic transactions, idempotency keys, and full-text search.
-- **Secluded Diagram Storage (`backend/docs/diagrams/`):** All visual architecture diagrams and flow illustrations must be stored in a dedicated secluded folder (`backend/docs/diagrams/` or `backend/docs/<subject-matter>/diagrams/`) rather than scattered across documentation roots.
+- **Directory Hierarchy:**
+  - **Backend (`backend/docs/<subject-matter>/`):**
+    - `backend/docs/database/` — Schema design, SQLC queries, indexing, migrations, and concurrency.
+    - `backend/docs/auth/` — Identity, password hashing, JWT claims, middleware, and multi-tenancy.
+    - `backend/docs/lexical/` — Dictionary APIs, normalization, hashing, and immutable snapshots.
+    - `backend/docs/socratic/` — Session lifecycle, prompt versioning, SSE streaming, and tutor policies.
+    - `backend/docs/commit_library/` — Atomic transactions, idempotency keys, and full-text search.
+  - **Client Frontend (`client/docs/<subject-matter>/`):**
+    - `client/docs/auth/` — Session lifecycle, token storage, Riverpod AuthNotifier, and declarative GoRouter guards.
+    - `client/docs/capture/` — Capture modal, debounce search, local drafts, and lexical lookup UI.
+    - `client/docs/socratic/` — Socratic chat UI, SSE token streaming, typing indicators, and two-strike fallback UI.
+    - `client/docs/commit_library/` — Library browsing, full-text search, filter pills, and atomic commit dialogs.
+    - `client/docs/recall/` — Adaptive SRS review cards, rating buttons, and offline SQLite sync.
+
+- **Secluded Diagram Storage:** All visual architecture diagrams and flow illustrations must be stored in dedicated secluded folders (`backend/docs/diagrams/` or `client/docs/diagrams/`) rather than scattered across documentation roots.
+
 - **Required Content per Doc:**
-  1. **Concept & Systems 'Why':** The engineering problem being solved.
-  2. **Go Implementation Deep-Dive:** Pointers, interfaces, concurrency, or standard library features applied.
+  1. **Concept & Systems 'Why':** The engineering/UI problem being solved.
+  2. **Technical Deep-Dive:** Go idioms, pointers, and interfaces (backend) OR Riverpod state lifecycle, widget hygiene, and GoRouter guards (client).
   3. **Architecture & Visual Flow:** Standalone visual illustrations (e.g. SVG assets) drafted using the `diagram-illustrator` skill, replacing raw inline Mermaid code blocks. Embed them via standard markdown image links (`![Diagram Description](./diagrams/<name>.svg)`) with crisp textual step-by-step walkthroughs.
-  4. **Verification & Testing:** Concrete instructions and curl/CLI commands to test the component.
+  4. **Verification & Testing:** Concrete instructions, unit test commands, and manual verification steps.
 
 ---
 

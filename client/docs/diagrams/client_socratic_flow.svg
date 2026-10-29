@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 580" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradients -->
+    <linearGradient id="canvasGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B0F19" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1F2937" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <linearGradient id="indigoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="100%" stop-color="#7C3AED" />
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06B6D4" />
+      <stop offset="100%" stop-color="#3B82F6" />
+    </linearGradient>
+    <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+
+    <!-- Filters & Shadows -->
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.45" />
+    </filter>
+
+    <!-- Markers -->
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#818CF8" />
+    </marker>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#38BDF8" />
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#34D399" />
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="980" height="580" rx="16" fill="url(#canvasGrad)" />
+
+  <!-- Grid Overlay -->
+  <g opacity="0.05">
+    <path d="M 0 70 L 980 70 M 0 140 L 980 140 M 0 210 L 980 210 M 0 280 L 980 280 M 0 350 L 980 350 M 0 420 L 980 420 M 0 490 L 980 490" stroke="#FFFFFF" stroke-width="1" />
+    <path d="M 140 0 L 140 580 M 280 0 L 280 580 M 420 0 L 420 580 M 560 0 L 560 580 M 700 0 L 700 580 M 840 0 L 840 580" stroke="#FFFFFF" stroke-width="1" />
+  </g>
+
+  <!-- Title & Description -->
+  <text x="490" y="44" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#F9FAFB" letter-spacing="0.5">Socratic Chat &amp; Real-Time SSE Token Streaming Flow</text>
+  <text x="490" y="70" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#9CA3AF">Unidirectional HTTP Streaming, Monotonic Sequencing (seq), &amp; Atomic Commit Synthesis</text>
+
+  <!-- COLUMN 1: Presentation & Chat UI -->
+  <g transform="translate(40, 105)">
+    <rect width="250" height="400" rx="12" fill="url(#cardGrad)" stroke="#374151" stroke-width="1.5" filter="url(#cardShadow)" />
+    <!-- Header Badge -->
+    <rect x="16" y="16" width="218" height="34" rx="8" fill="#312E81" stroke="#4F46E5" stroke-width="1" />
+    <text x="125" y="38" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#E0E7FF">1. SocraticChatScreen (UI)</text>
+
+    <!-- User Turn Box -->
+    <rect x="18" y="68" width="214" height="64" rx="8" fill="#111827" stroke="#4B5563" stroke-width="1" />
+    <text x="28" y="90" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#F3F4F6">User Turn Input</text>
+    <text x="28" y="108" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#9CA3AF">Optimistic bubble (seq: n)</text>
+    <text x="28" y="122" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#818CF8">Autoscrolls to bottom</text>
+
+    <!-- Live Token Bubble -->
+    <rect x="18" y="142" width="214" height="96" rx="8" fill="#111827" stroke="#0284C7" stroke-width="1" />
+    <text x="28" y="164" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#38BDF8">Streaming Bubble</text>
+    <text x="28" y="182" font-family="monospace" font-size="10" fill="#7DD3FC">"To soften the blow..."</text>
+    <text x="28" y="198" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#9CA3AF">Token accumulation buffer</text>
+    <text x="28" y="214" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#6EE7B7">Blinking cursor &amp; pulse dot</text>
+    <text x="28" y="228" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#64748B">TTFT &lt; 1.0s latency</text>
+
+    <!-- Commit Dialog Trigger -->
+    <rect x="18" y="248" width="214" height="60" rx="8" fill="#111827" stroke="#059669" stroke-width="1" />
+    <text x="28" y="270" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#34D399">Commit Action Dialog</text>
+    <text x="28" y="288" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#9CA3AF">Side-by-side definition compare</text>
+    <text x="28" y="300" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#A7F3D0">AI comprehension assessment</text>
+
+    <!-- State Tag -->
+    <rect x="18" y="318" width="214" height="64" rx="8" fill="#1E1B4B" stroke="#6366F1" stroke-width="1" />
+    <text x="28" y="340" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#C7D2FE">Session Controls</text>
+    <text x="28" y="358" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#A5B4FC">Explicit Abandon / Resume</text>
+    <text x="28" y="372" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#A5B4FC">Offline draft buffering</text>
+  </g>
+
+  <!-- COLUMN 2: Riverpod Notifier & SSE Parser -->
+  <g transform="translate(365, 105)">
+    <rect width="250" height="400" rx="12" fill="url(#cardGrad)" stroke="#374151" stroke-width="1.5" filter="url(#cardShadow)" />
+    <!-- Header Badge -->
+    <rect x="16" y="16" width="218" height="34" rx="8" fill="#0C4A6E" stroke="#0284C7" stroke-width="1" />
+    <text x="125" y="38" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#BAE6FD">2. Notifier &amp; Stream Parser</text>
+
+    <!-- State Machine Boxes -->
+    <rect x="18" y="68" width="214" height="68" rx="6" fill="#111827" stroke="#4B5563" stroke-width="1" />
+    <text x="28" y="88" font-family="monospace" font-size="11" fill="#9CA3AF">SocraticActive</text>
+    <text x="28" y="106" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#6B7280">• session metadata</text>
+    <text x="28" y="122" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#6B7280">• messages sorted by seq</text>
+
+    <!-- SSE Line Buffer -->
+    <rect x="18" y="146" width="214" height="76" rx="6" fill="#111827" stroke="#38BDF8" stroke-width="1" />
+    <text x="28" y="168" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#38BDF8">SSE Frame Parser</text>
+    <text x="28" y="186" font-family="monospace" font-size="10" fill="#7DD3FC">event: token</text>
+    <text x="28" y="200" font-family="monospace" font-size="10" fill="#7DD3FC">data: {"token": "..."}</text>
+    <text x="28" y="214" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#94A3B8">LineSplitter &amp; chunk assembly</text>
+
+    <!-- Terminal Sealing -->
+    <rect x="18" y="232" width="214" height="74" rx="6" fill="#111827" stroke="#10B981" stroke-width="1" />
+    <text x="28" y="254" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#34D399">Terminal Done Event</text>
+    <text x="28" y="272" font-family="monospace" font-size="10" fill="#A7F3D0">event: done</text>
+    <text x="28" y="286" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#D1FAE5">Seals assistant (seq: n+1)</text>
+    <text x="28" y="300" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#6EE7B7">Clears streaming buffer</text>
+
+    <!-- Commit Synthesis State -->
+    <rect x="18" y="316" width="214" height="72" rx="6" fill="#111827" stroke="#059669" stroke-width="1" />
+    <text x="28" y="338" font-family="monospace" font-size="11" fill="#34D399">SocraticCommitted</text>
+    <text x="28" y="356" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#A7F3D0">Dispatches Idempotency-Key</text>
+    <text x="28" y="370" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#A7F3D0">Navigates to /library</text>
+  </g>
+
+  <!-- COLUMN 3: Backend Socratic Engine -->
+  <g transform="translate(690, 105)">
+    <rect width="250" height="400" rx="12" fill="url(#cardGrad)" stroke="#374151" stroke-width="1.5" filter="url(#cardShadow)" />
+    <!-- Header Badge -->
+    <rect x="16" y="16" width="218" height="34" rx="8" fill="#4C0519" stroke="#E11D48" stroke-width="1" />
+    <text x="125" y="38" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#FFE4E6">3. Go Backend Engine</text>
+
+    <!-- POST Messages -->
+    <rect x="18" y="68" width="214" height="92" rx="8" fill="#111827" stroke="#4B5563" stroke-width="1" />
+    <text x="28" y="90" font-family="monospace" font-size="11" font-weight="600" fill="#F43F5E">POST /v1/sessions/:id/messages</text>
+    <text x="28" y="110" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#9CA3AF">Inserts user turn (seq: n)</text>
+    <text x="28" y="124" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#9CA3AF">Checks Two-Strike fallback</text>
+    <text x="28" y="138" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#FB7185">Streams tokens via http.Flusher</text>
+    <text x="28" y="152" font-family="monospace" font-size="9" fill="#FDA4AF">X-Accel-Buffering: no</text>
+
+    <!-- POST Commit Draft -->
+    <rect x="18" y="170" width="214" height="90" rx="8" fill="#111827" stroke="#4B5563" stroke-width="1" />
+    <text x="28" y="192" font-family="monospace" font-size="11" font-weight="600" fill="#F43F5E">POST /commit-draft</text>
+    <text x="28" y="212" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#9CA3AF">Derives candidate definition</text>
+    <text x="28" y="226" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#9CA3AF">strictly from user statements</text>
+    <text x="28" y="240" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#34D399">Evaluates comprehension verdict</text>
+    <text x="28" y="252" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#9CA3AF">No synthetic paraphrases</text>
+
+    <!-- POST Commit -->
+    <rect x="18" y="270" width="214" height="114" rx="8" fill="#1E1B4B" stroke="#6366F1" stroke-width="1" />
+    <text x="28" y="292" font-family="monospace" font-size="11" font-weight="600" fill="#C7D2FE">POST /v1/sessions/:id/commit</text>
+    <text x="28" y="312" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#A5B4FC">• Atomic database transaction</text>
+    <text x="28" y="328" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#A5B4FC">• Stores official &amp; personal defs</text>
+    <text x="28" y="344" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#A5B4FC">• Registers audit revision 1</text>
+    <text x="28" y="360" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#A5B4FC">• Sets status = 'committed'</text>
+  </g>
+
+  <!-- Connectors -->
+  <!-- 1 to 2: Message submit -->
+  <path d="M 290 190 L 360 190" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrowCyan)" />
+  <text x="325" y="182" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#7DD3FC">stream</text>
+
+  <!-- 2 to 3: POST /messages -->
+  <path d="M 615 190 L 685 115" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrowCyan)" />
+  <text x="650" y="145" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#7DD3FC">POST</text>
+
+  <!-- 3 to 2: Stream tokens back -->
+  <path d="M 685 140 L 615 210" stroke="#38BDF8" stroke-width="2" stroke-dasharray="4,4" marker-end="url(#arrowCyan)" />
+  <text x="655" y="195" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#7DD3FC">SSE events</text>
+
+  <!-- 1 to 2: Commit tap -->
+  <path d="M 290 350 L 360 350" stroke="#34D399" stroke-width="2" marker-end="url(#arrowEmerald)" />
+  <text x="325" y="342" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#6EE7B7">commit</text>
+
+  <!-- 2 to 3: Atomic commit -->
+  <path d="M 615 350 L 685 330" stroke="#34D399" stroke-width="2" marker-end="url(#arrowEmerald)" />
+  <text x="650" y="332" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#6EE7B7">atomic</text>
+
+  <!-- Footer -->
+  <text x="490" y="540" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#6B7280">Wordivate Architectural Contract • Real-time SSE Streaming • Strict Monotonic Ordering • Atomic Commit</text>
+</svg>

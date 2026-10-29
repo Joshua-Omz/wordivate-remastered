@@ -1,23 +1,39 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'features/home_page.dart';
+import 'core/router/app_router.dart';
+import 'core/theme/app_theme.dart';
 
 void main() {
-  runApp(const WordivateApp());
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(
+    const ProviderScope(
+      child: WordivateApp(),
+    ),
+  );
 }
 
-class WordivateApp extends StatelessWidget {
-  const WordivateApp({super.key});
+class WordivateApp extends ConsumerWidget {
+  final ThemeData? theme;
+  final ThemeData? darkTheme;
+
+  const WordivateApp({
+    super.key,
+    this.theme,
+    this.darkTheme,
+  });
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
+  Widget build(BuildContext context, WidgetRef ref) {
+    final router = ref.watch(routerProvider);
+
+    return MaterialApp.router(
       title: 'Wordivate',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
-        useMaterial3: true,
-      ),
-      home: const HomePage(),
+      debugShowCheckedModeBanner: false,
+      theme: theme ?? AppTheme.lightTheme,
+      darkTheme: darkTheme ?? AppTheme.darkTheme,
+      themeMode: ThemeMode.dark, // AMOLED Dark by default
+      routerConfig: router,
     );
   }
 }
